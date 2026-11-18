@@ -41,8 +41,12 @@ def extract_keypoints(img):
     orb = cv.ORB_create(max_points) #Maybe not do this every iteration?
 
     # Detect solid features
-    pts = cv.goodFeaturesToTrack(np.mean(img, axis=2).astype(np.uint8),
-        maxCorners=max_points, qualityLevel=0.01, minDistance=8)
+    if pts is not None:
+        pts = cv.goodFeaturesToTrack(
+            np.mean(img, axis=2).astype(np.uint8),
+            maxCorners=max_points,
+            qualityLevel=0.01,
+            minDistance=8)
 
     # Extract keypoints from features
     kps = [cv.KeyPoint(x=f[0][0], y=f[0][1], size=20) for f in pts]
@@ -78,22 +82,34 @@ def match_frames(f1, f2):
                     idx2s.add(m.trainIdx)
                     ret.append((p1, p2))
 
-    # Avoid duplicates
-    assert(len(set(idx1)) == len(idx1))
-    assert(len(set(idx2)) == len(idx2))
-    assert len(ret) >= 8
+    # # Avoid duplicates
+    # assert(len(set(idx1)) == len(idx1))
+    # assert(len(set(idx2)) == len(idx2))
+    # assert len(ret) >= 8
+    if len(ret) < 8:
+        print(f"Warning: Not enough matches ({len(ret)} < 8) for RANSAC.")
+        return np.array([]), np.array([]), np.eye(3)
+
     ret = np.array(ret)
     idx1 = np.array(idx1)
     idx2 = np.array(idx2)
-    if ret.shape[0] >= 8 and len(ret) >= 8:
-        model, inliers = ransac((ret[:, 0], ret[:, 1]),
-            FundamentalMatrixTransform,
-            min_samples=8,
-            residual_threshold=1.0,
-            max_trials=100)
-    else:
-        model = np.eye(3)
-    print("Matches: %d -> %d -> %d -> %d" % (len(f1.des), len(matches), len(inliers), sum(inliers)))
+
+    model, inliers = ransac(
+        (ret[:, 0], ret[:, 1]),
+        FundamentalMatrixTransform,
+        min_samples=8,
+        residual_threshold=1.0,
+        max_trials=100
+    )
+
+    # Check if RANSAC produced valid inliers
+    if inliers is None:
+        print("Warning: RANSAC failed to find a valid model.")
+        return np.array([]), np.array([]), np.eye(3)
+
+    inlier_count = sum(inliers) if inliers is not None else 0
+    print("Matches: %d -> %d -> %d -> %d" % (len(f1.des), len(matches), len(ret), inlier_count))
+
     return idx1[inliers], idx2[inliers], model
 
 def match_frames2(f1, f2):

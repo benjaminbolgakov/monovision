@@ -27,6 +27,7 @@ class SLAM(object):
         self.resolution = self.camera.get_resolution()
         self.W, self.H = self.resolution[0], self.resolution[1]
         self.odo = Odometry(self.camera)
+        self.pose_list, self.trajectory = [], []
 
     def process_frame(self, img, pose=None):
         """
@@ -50,8 +51,8 @@ class SLAM(object):
                 #Calculate new pose
                 self.camera.update_pose(T)
         #Homogenized pose
-        h_array = np.array([0,0,0,1])
-        h_pose = np.concatenate((self.camera.cur_pose, h_array), axis=0)
+        h_array = np.array([[0,0,0,1]])
+        h_pose = np.concatenate((self.camera.cur_pose, h_array))
         pose_list.append(h_pose)
         #Estimate trajectory
         pose_x, pose_y = self.camera.cur_pose[0, 3], self.camera.cur_pose[2, 3]
