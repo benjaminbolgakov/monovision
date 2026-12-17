@@ -1,17 +1,14 @@
 [project]
 name = "monovision"  # Required
 version = "0.1.0"  # Required
-description = "Computer vision library for monocular configurations."  # Optional
-readme = "README.md" # Optional
+description = "Computer vision library for monocular configurations."
+readme = "README.md"
+license = {file = "LICENSE"}
+
 requires-python = ">=3.11"
 
-license = {file = "LICENSE"}
 keywords = ["computervision", "slam", "aruco", "autonomous", "opencv"]  # Optional
 
-authors = [
-  {name = "Benjamin Bolgakov", email = "benjaminbolgakov@gmail.com" } # Optional
-]
+dependencies = [
 
-maintainers = [
-  {name = "Benjamin Bolgakov", email = "benjaminbolgakov@gmail.com" } # Optional
 ]
