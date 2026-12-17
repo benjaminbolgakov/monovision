@@ -5,9 +5,9 @@ import programs.recordvideo
 import programs.slamvideo
 import programs.videosource
 
-#from monov.printer import print_mainmenu
+import argparse
+
 import monov.printer as printer
-#printer.print_mainmenu()
 
 def verify_config():
     # Check for existing configuration file
@@ -57,5 +57,29 @@ def menu():
         else:
             print("Invalid choice!")
 
+def parse_args():
+    parser = argparse.ArgumentParser(
+        description="Template script demonstrating argparse usage."
+    )
+    parser.add_argument(
+        "-v", "--verbose",
+        action="store_true",
+        help="Enable verbose output."
+    )
+    parser.add_argument(
+        "-p", "--program",
+        choices=["camera_feed", "video_source", "record_video", "capture_photo"],
+        default="menu",
+        help="Program to run."
+    )
+    parser.add_argument(
+        "-c", "--config",
+        type=str,
+        help="Path to camera configuration file."
+    )
+    return parser.parse_args()
+
 if __name__ == "__main__":
+    args = parse_args()
+    if args.verbos:e
     menu()
