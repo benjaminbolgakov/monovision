@@ -26,21 +26,28 @@ def run_camera_feed():
     programs.camerafeed.camera_feed()
 
 def run_video_source():
+    pass
 
 def run_record_video():
+    pass
 
 def run_capture_photo():
+    pass
 
 def run_configure():
+    pass
 
+def run_particle_filter():
+    pass
 
 def menu():
     menu_options = {
-        "1": ("Camera feed", run_camera_feed),
-        "2": ("Video source", run_video_source),
-        "3": ("Record video", run_record_video),
-        "4": ("Capture photo", run_capture_photo),
-        "5": ("Configure", run_configure)
+        "1": ("Camera Feed", run_camera_feed),
+        "2": ("Video Source", run_video_source),
+        "3": ("Record Video", run_record_video),
+        "4": ("Capture Photo", run_capture_photo),
+        "5": ("Particle Filter", run_particle_filter),
+        "6": ("Configure", run_configure)
     }
 
     while True:
@@ -73,13 +80,23 @@ def parse_args():
         help="Program to run."
     )
     parser.add_argument(
-        "-c", "--config",
+        "-c", "--calibration",
         type=str,
-        help="Path to camera configuration file."
+        help="Path to camera calibration file."
     )
     return parser.parse_args()
 
 if __name__ == "__main__":
     args = parse_args()
-    if args.verbos:e
-    menu()
+    if args.program == "camera_feed":
+        run_camera_feed()
+    elif args.program == "video_source":
+        run_video_source()
+    elif args.program == "record_video":
+        run_record_video()
+    elif args.program == "capture_photo":
+        run_capture_photo()
+    elif args.program == "pfilter":
+        run_particle_filter()
+    else:
+        menu()
