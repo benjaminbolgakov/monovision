@@ -4,6 +4,7 @@ import programs.capturephoto
 import programs.recordvideo
 import programs.slamvideo
 import programs.videosource
+from programs.pfilter import program_pfilter
 
 import argparse
 
@@ -38,7 +39,7 @@ def run_configure():
     pass
 
 def run_particle_filter():
-    pass
+    program_pfilter()
 
 def menu():
     menu_options = {
@@ -51,9 +52,9 @@ def menu():
     }
 
     while True:
-        clear_screen()
-        config = verify_config()
-        printer.print_mainmenu(menu_options)
+        printer.clear_screen()
+        # config = verify_config()
+        printer.print_menu(menu_options)
         choice = input("Select: ").strip().lower()
 
         if choice == 'q':
@@ -75,7 +76,7 @@ def parse_args():
     )
     parser.add_argument(
         "-p", "--program",
-        choices=["camera_feed", "video_source", "record_video", "capture_photo"],
+        choices=["camera_feed", "video_source", "record_video", "capture_photo", "particle_filter"],
         default="menu",
         help="Program to run."
     )
@@ -96,7 +97,7 @@ if __name__ == "__main__":
         run_record_video()
     elif args.program == "capture_photo":
         run_capture_photo()
-    elif args.program == "pfilter":
+    elif args.program == "particle_filter":
         run_particle_filter()
     else:
         menu()

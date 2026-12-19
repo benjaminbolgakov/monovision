@@ -1,14 +1,14 @@
 [project]
-name = "monovision"  # Required
-version = "0.1.0"  # Required
-description = "Computer vision library for monocular configurations."
-readme = "README.md"
-license = {file = "LICENSE"}
-
-requires-python = ">=3.11"
-
-keywords = ["computervision", "slam", "aruco", "autonomous", "opencv"]  # Optional
-
+name = "monovision"
+version = "0.1.0"
+requires-python = ">=3.11.0,<3.12.0"
 dependencies = [
-
+    "matplotlib==3.7.1",
+    "numpy==1.24.2",
+    "opencv-python==4.7.0.72",
+    "pysdl2==0.9.15",
+    "pysdl2-dll==2.26.5",
+    "scikit-image==0.20.0",
+    "scipy==1.10.1",
+    "wheel==0.40.0",
 ]

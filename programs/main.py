@@ -1,4 +1,4 @@
-from pfilter.basic_example import basic_start
+from programs.basic_example import basic_start
 
 """
 - How to run:

@@ -1,3 +1,5 @@
+import subprocess
+
 # ANSI Style Codes
 RESET = "\033[0m"
 BOLD = "\033[1m"
@@ -11,7 +13,7 @@ YELLOW = "\033[33m"
 
 separator = "================================================="
 
-def print_mainmenu(options):
+def print_menu(options):
     print(f"\n{BOLD}{UL}{GREEN}___ Monovision ___\n{RESET}")
     for key, (label, _) in options.items():
         print(f"{key}) {label}")
@@ -36,3 +38,6 @@ def printer(data_package, f_name):
 def write_printer(data, f_name):
     with open(log_dir+f_name, "a") as file:
         file.write(str(data) + "\n")
+
+def clear_screen():
+    subprocess.run(["clear"]) # Clear terminal screen
